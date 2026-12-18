@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Pantry Pick</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #faf8f2;
+    color: #39483b;
+    line-height: 1.6;
+}
+
+/* HEADER */
+
+header {
+    background: #354b3c;
+    padding: 20px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    color: #f2e8d5;
+    font-family: Georgia, serif;
+    font-size: 28px;
+    letter-spacing: 1px;
+}
+
+nav ul {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #d9bd91;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 630px;
+    background:
+    linear-gradient(rgba(25,38,29,.48),rgba(25,38,29,.55)),
+    url('homeimage1.jpg')
+    center/cover no-repeat;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px 20px;
+    color: white;
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.hero .tagline {
+    color: #e6d2a9;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-family: Georgia, serif;
+    font-size: 58px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.hero a {
+    display: inline-block;
+    padding: 13px 30px;
+    background: #d4b98c;
+    color: #354b3c;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.hero a:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+/* INTRODUCTION */
+
+.intro {
+    text-align: center;
+    padding: 65px 20px 35px;
+}
+
+.intro h2 {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    color: #39354b;
+    margin-bottom: 12px;
+}
+
+.intro p {
+    color: #81786c;
+    margin: auto;
+    line-height: 1.8;
+    max-width: 700px;
+}
+
+/* RECIPE SECTIONS */
+
+.recipes {
+    padding: 55px 6%;
+}
+
+#nonveg {
+    background: #f0ece3;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 38px;
+}
+
+.section-heading h2 {
+    font-family: Georgia, serif;
+    font-size: 34px;
+    margin-bottom: 12px;
+    color: #94446f;
+}
+
+.section-heading p {
+    color: #81786c;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* GRID */
+
+.recipe-section {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+}
+
+/* CARDS */
+
+.recipe-card {
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(45,55,40,.08);
+    transition: .3s;
+}
+
+.recipe-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 25px rgba(45,55,40,.14);
+}
+
+.recipe-card img {
+    width: 100%;
+    height: 215px;
+    object-fit: cover;
+    display: block;
+}
+
+.recipe-content {
+    padding: 20px 20px 15px;
+}
+
+.recipe-content h3 {
+    font-family: Georgia, serif;
+    font-size: 21px;
+    color: #354b3c;
+    margin-bottom: 10px;
+}
+
+.recipe-content p {
+    color: #81786c;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* RECIPE BUTTON */
+
+details {
+    padding: 0 20px 20px;
+}
+
+summary {
+    list-style: none;
+    background: #44905f;
+    color: white;
+    padding: 11px;
+    text-align: center;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: .3s;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+summary:hover {
+    background: #354b3c;
+}
+
+/* RECIPE INFORMATION */
+
+.recipe-info {
+    background: #f7f5ef;
+    padding: 16px;
+    margin-top: 13px;
+    border-radius: 10px;
+}
+
+.recipe-info h4 {
+    color: #617d62;
+    font-size: 16px;
+    margin: 10px 0;
+}
+
+.recipe-info ul,
+.recipe-info ol {
+    padding-left: 20px;
+    color: #706b62;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* NON VEG COLORS */
+
+#nonveg summary {
+    background: #b4775e;
+}
+
+#nonveg summary:hover {
+    background: #80503f;
+}
+
+#nonveg .recipe-info h4 {
+    color: #a76d59;
+}
+
+/* QUOTE SECTION */
+
+.quote {
+    text-align: center;
+    padding: 65px 20px;
+    background: #e5e9df;
+}
+
+.quote h2 {
+    font-family: Georgia, serif;
+    font-size: 30px;
+    color: #354b3c;
+    margin-bottom: 15px;
+}
+
+.quote p {
+    color: #77776b;
+    line-height: 1.8;
+    font-style: italic;
+}
+
+/* FOOTER */
+
+footer {
+    background: #354b3c;
+    color: #eee7d9;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+footer h2 {
+    font-family: Georgia, serif;
+    margin-bottom: 10px;
+}
+
+footer p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #d2d3c8;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media(max-width: 900px) {
+    .recipe-section {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero h1 {
+        font-size: 45px;
+    }
+}
+
+@media(max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .logo {
+        font-size: 24px;
+    }
+
+    nav ul {
+        gap: 16px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    .hero {
+        min-height: 430px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .recipe-section {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading h2 {
+        font-size: 27px;
+    }
+
+    .intro h2 {
+        font-size: 26px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+    <h2 class="logo">The Pantry Pick.</h2>
+
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#veg">Vegetarian</a></li>
+            <li><a href="#nonveg">Non-Vegetarian</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <p class="tagline">Good Food. Good Mood.</p>
+
+        <h1>The Pantry Pick</h1>
+
+        <p>
+            A little inspiration for every meal.
+            Discover delightful recipes, explore fresh flavours
+            and bring something delicious to your table.
+        </p>
+
+        <a href="#veg">Explore Our Recipes</a>
+    </div>
+</section>
+
+<!-- INTRODUCTION -->
+
+<section class="intro">
+    <h2>Made with Love, Served with Joy</h2>
+
+    <p>
+        From comforting classics to exciting new flavours,
+        find something special to cook and share.
+    </p>
+</section>
+
+
+<!-- VEGETARIAN RECIPES -->
+
+<section class="recipes" id="veg">
+
+    <div class="section-heading">
+        <h2>🌿 From the Garden</h2>
+        <p>Fresh ingredients, wholesome goodness and delicious vegetarian favourites.</p>
+    </div>
+
+    <div class="recipe-section">
+
+        <!-- PANEER BUTTER MASALA -->
+
+        <div class="recipe-card">
+            <img src="paneer.jpg" alt="Paneer curry">
+
+            <div class="recipe-content">
+                <h3>Paneer Butter Masala</h3>
+                <p>Soft paneer cubes simmered in a creamy tomato gravy with butter and aromatic spices.</p>
+            </div>
+
+            <details>
+                <summary>View Recipe</summary>
+                <div class="recipe-info">
+                    <h4>Ingredients</h4>
+                    <ul>
+                        <li>200g paneer</li>
+                        <li>2 tomatoes and 1 onion</li>
+                        <li>2 tbsp butter</li>
+                        <li>Fresh cream</li>
+                        <li>Ginger-garlic paste</li>
+                        <li>Garam masala and salt</li>
+                    </ul>
+                    <h4>Preparation</h4>
+                    <ol>
+                        <li>Prepare a smooth onion-tomato gravy.</li>
+                        <li>Add butter, cream and spices.</li>
+                        <li>Add paneer cubes.</li>
+                        <li>Simmer for 5-7 minutes and serve.</li>
+                    </ol>
+                </div>
+            </details>
+        </div>
+
+        <!-- VEGETABLE BIRYANI -->
+
+        <div class="recipe-card">
+            <img src="Veg-Biryani.jpg" alt="Vegetable biryani">
+
+            <div class="recipe-content">
+                <h3>Vegetable Biryani</h3>
+                <p>Fragrant basmati rice cooked with colourful vegetables, mint, herbs and traditional spices.</p>
+            </div>
+
+            <details>
+                <summary>View Recipe</summary>
+                <div class="recipe-info">
+                    <h4>Ingredients</h4>
+                    <ul>
+                        <li>2 cups basmati rice</li>
+                        <li>Mixed vegetables</li>
+                        <li>1 onion and 1 tomato</li>
+                        <li>Biryani masala</li>
+                        <li>Mint and coriander</li>
+                        <li>Ginger-garlic paste</li>
+                    </ul>
+                    <h4>Preparation</h4>
+                    <ol>
+                        <li>Cook rice until partially done.</li>
+                        <li>Saute vegetables with spices.</li>
+                        <li>Layer rice over vegetables.</li>
+                        <li>Cover and cook until fully done.</li>
+                    </ol>
+                </div>
+            </details>
+        </div>
+
+        <!-- MASALA DOSA -->
+
+        <div class="recipe-card">
+            <img src="dosa.jpg" alt="Masala dosa">
+
+            <div class="recipe-content">
+                <h3>Masala Dosa</h3>
+                <p>Crispy golden dosa filled with spiced potato masala, served with chutney and sambar.</p>
+            </div>
+
+            <details>
+                <summary>View Recipe</summary>
+                <div class="recipe-info">
+                    <h4>Ingredients</h4>
+                    <ul>
+                        <li>2 cups dosa batter</li>
+                        <li>3 boiled potatoes</li>
+                        <li>1 onion</li>
+                        <li>Mustard seeds</li>
+                        <li>Turmeric and salt</li>
+                        <li>Curry leaves</li>
+                    </ul>
+                    <h4>Preparation</h4>
+                    <ol>
+                        <li>Prepare potato masala with onions and spices.</li>
+                        <li>Spread dosa batter on a hot pan.</li>
+                        <li>Cook until golden and crispy.</li>
+                        <li>Fill with potato masala and serve.</li>
+                    </ol>
+                </div>
+            </details>
+        </div>
+
+        <!-- CHOLE BHATURE -->
+
+        <div class="recipe-card">
+            <img src="bhature.jpg" alt="Chole bhature">
+
+            <div class="recipe-content">
+                <h3>Chole Bhature</h3>
+                <p>Spicy Punjabi chickpea curry paired with soft, fluffy and golden bhature.</p>
+            </div>
+
+            <details>
+                <summary>View Recipe</summary>
+                <div class="recipe-info">
+                    <h4>Ingredients</h4>
+                    <ul>
+                        <li>2 cups boiled chickpeas</li>
+                        <li>2 onions and 2 tomatoes</li>
+                        <li>Chole masala</li>
+                        <li>Ginger-garlic paste</li>
+                        <li>Bhature dough</li>
+                    </ul>
+                    <h4>Preparation</h4>
+                    <ol>
+                        <li>Prepare onion-tomato gravy.</li>
+                        <li>Add chickpeas and chole masala.</li>
+                        <li>Cook until the gravy thickens.</li>
+                        <li>Roll and fry bhature until golden.</li>
+                    </ol>
+                </div>
+            </details>
+        </div>
+
+        <!-- PALAK PANEER -->
+
+        <div class="recipe-card">
+            <img src="palak.jpg" alt="Palak paneer">
+
+            <div class="recipe-content">
+                <h3>Palak Paneer</h3>
+                <p>Nutritious spinach puree blended with soft paneer and a delicate touch of Indian spices.</p>
+            </div>
+
+            <details>
+                <summary>View Recipe</summary>
+                <div class="recipe-info">
+                    <h4>Ingredients</h4>
+                    <ul>
+                        <li>200g paneer</li>
+                        <li>2 cups spinach</li>
+                        <li>1 onion and 1 tomato</li>
+                        <li>Ginger-garlic paste</li>
+                        <li>Garam masala</li>
+                        <li>Fresh cream</li>
+                    </ul>
+                    <h4>Preparation</h4>
+                    <ol>
+                        <li>Blanch spinach and blend into puree.</li>
+                        <li>Cook onion, tomato and spices.</li>
+                        <li>Add spinach puree.</li>
+                        <li>Add paneer and simmer before serving.</li>
+                    </ol>
+                </div>
+            </details>
+        </div>
+
+        <!-- WHITE SAUCE PASTA -->
+
+        <div class="recipe-card">
+            <img src="white-sauce-pasta.jpg" alt="White sauce pasta">
+
+            <div class="recipe-content">
+                <h3>White Sauce Pasta</h3>
+                <p>Delicious creamy pasta tossed with vegetables, cheese, milk and freshly ground pepper.</p>
+            </div>
+
+            <details>
+                <summary>View Recipe</summary>
+                <div class="recipe-info">
+                    <h4>Ingredients</h4>
+                    <ul>
+                        <li>2 cups pasta</li>
+                        <li>2 tbsp butter</li>
+                        <li>2 tbsp flour</li>
+                        <li>1 cup milk</li>
+                        <li>Cheese and vegetables</li>
+                        <li>Black pepper</li>
+                    </ul>
+                    <h4>Preparation</h4>
+                    <ol>
+                        <li>Boil pasta.</li>
+                        <li>Melt butter and add flour.</li>
+                        <li>Gradually add milk and cheese.</li>
+                        <li>Add vegetables and pasta, then serve.</li>
+                    </ol>
+                </div>
+            </details>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- NON-VEGETARIAN RECIPES -->
+
+<section class="recipes" id="nonveg">
+
+    <div class="section-heading">
+        <h2>🍗 A Taste of Tradition</h2>
+        <p>Rich flavours, satisfying meals and irresistible non-vegetarian favourites.</p>
+    </div>
+
+    <div class="recipe-section">
+
+        <!-- BUTTER CHICKEN -->
+
+        <div class="recipe-card">
+            <img src="Butter-Chicken.jpg" alt="Butter chicken">
+
+            <div class="recipe-content">
+                <h3>Butter Chicken</h3>
+                <p>Tender chicken cooked in a rich, creamy tomato gravy with butter and fragrant spices.</p>
+            </div>
+
+            <details>
+                <summary>View Recipe</summary>
+                <div class="recipe-info">
+                    <h4>Ingredients</h4>
+                    <ul>
+                        <li>500g chicken</li>
+                        <li>2 tomatoes</li>
+                        <li>2 tbsp butter</li>
+                        <li>Fresh cream</li>
+                        <li>Yogurt</li>
+                        <li>Ginger-garlic paste</li>
+                        <li>Indian spices</li>
+                    </ul>
+                    <h4>Preparation</h4>
+                    <ol>
+                        <li>Marinate chicken with yogurt and spices.</li>
+                        <li>Cook chicken thoroughly.</li>
+                        <li>Prepare tomato gravy with butter.</li>
+                        <li>Add cream and chicken, then simmer.</li>
+                    </ol>
+                </div>
+            </details>
+        </div>
+
+        <!-- CHICKEN BIRYANI -->
+
+        <div class="recipe-card">
+            <img src="chickenbiryani.jpg" alt="Chicken biryani">
+
+            <div class="recipe-content">
+                <h3>Chicken Biryani</h3>
+                <p>Flavourful basmati rice layered with juicy chicken, herbs and authentic biryani spices.</p>
+            </div>
+
+            <details>
+                <summary>View Recipe</summary>
+                <div class="recipe-info">
+                    <h4>Ingredients</h4>
+                    <ul>
+                        <li>500g chicken</li>
+                        <li>2 cups basmati rice</li>
+                        <li>Yogurt and onions</li>
+                        <li>Biryani masala</li>
+                        <li>Mint and coriander</li>
+                        <li>Ginger-garlic paste</li>
+                    </ul>
+                    <h4>Preparation</h4>
+                    <ol>
+                        <li>Marinate chicken with yogurt and spices.</li>
+                        <li>Cook chicken until done.</li>
+                        <li>Partially cook basmati rice.</li>
+                        <li>Layer rice and chicken and finish cooking covered.</li>
+                    </ol>
+                </div>
+            </details>
+        </div>
+
+        <!-- FISH CURRY -->
+
+        <div class="recipe-card">
+            <img src="fishcurry.jpg" alt="Fish curry">
+
+            <div class="recipe-content">
+                <h3>Fish Curry</h3>
+                <p>Fresh fish cooked in a tangy tomato gravy with aromatic spices and herbs.</p>
+            </div>
+
+            <details>
+                <summary>View Recipe</summary>
+                <div class="recipe-info">
+                    <h4>Ingredients</h4>
+                    <ul>
+                        <li>500g fish pieces</li>
+                        <li>2 tomatoes and 1 onion</li>
+                        <li>Ginger-garlic paste</li>
+                        <li>Turmeric powder</li>
+                        <li>Red chilli powder</li>
+                        <li>Coriander powder</li>
+                    </ul>
+                    <h4>Preparation</h4>
+                    <ol>
+                        <li>Prepare onion-tomato gravy.</li>
+                        <li>Add spices and water.</li>
+                        <li>Add fish pieces gently.</li>
+                        <li>Simmer until fish is thoroughly cooked.</li>
+                    </ol>
+                </div>
+            </details>
+        </div>
+
+        <!-- EGG CURRY -->
+
+        <div class="recipe-card">
+            <img src="Egg-Curry.jpg" alt="Egg curry">
+
+            <div class="recipe-content">
+                <h3>Egg Curry</h3>
+                <p>Boiled eggs simmered in a delicious onion-tomato gravy with traditional Indian masalas.</p>
+            </div>
+
+            <details>
+                <summary>View Recipe</summary>
+                <div class="recipe-info">
+                    <h4>Ingredients</h4>
+                    <ul>
+                        <li>4 boiled eggs</li>
+                        <li>2 onions and 2 tomatoes</li>
+                        <li>Ginger-garlic paste</li>
+                        <li>Garam masala</li>
+                        <li>Turmeric and salt</li>
+                        <li>Fresh coriander</li>
+                    </ul>
+                    <h4>Preparation</h4>
+                    <ol>
+                        <li>Saute onions and tomatoes.</li>
+                        <li>Add ginger-garlic and spices.</li>
+                        <li>Add water to prepare gravy.</li>
+                        <li>Add boiled eggs and simmer.</li>
+                    </ol>
+                </div>
+            </details>
+        </div>
+
+        <!-- TANDOORI CHICKEN -->
+
+        <div class="recipe-card">
+            <img src="tandoorichicken.jpg" alt="Tandoori chicken">
+
+            <div class="recipe-content">
+                <h3>Tandoori Chicken</h3>
+                <p>Juicy chicken marinated in yogurt, lemon and spices, roasted to smoky perfection.</p>
+            </div>
+
+            <details>
+                <summary>View Recipe</summary>
+                <div class="recipe-info">
+                    <h4>Ingredients</h4>
+                    <ul>
+                        <li>500g chicken</li>
+                        <li>1 cup yogurt</li>
+                        <li>Lemon juice</li>
+                        <li>Tandoori masala</li>
+                        <li>Ginger-garlic paste</li>
+                        <li>Salt to taste</li>
+                    </ul>
+                    <h4>Preparation</h4>
+                    <ol>
+                        <li>Mix yogurt, lemon and spices.</li>
+                        <li>Coat chicken and marinate.</li>
+                        <li>Roast in a preheated oven.</li>
+                        <li>Cook until thoroughly done.</li>
+                    </ol>
+                </div>
+            </details>
+        </div>
+
+        <!-- MUTTON CURRY -->
+
+        <div class="recipe-card">
+            <img src="mutton.jpg"Mutton curry">
+
+            <div class="recipe-content">
+                <h3>Mutton Curry</h3>
+                <p>Slow-cooked tender mutton prepared in a rich onion, tomato and aromatic spice gravy.</p>
+            </div>
+
+            <details>
+                <summary>View Recipe</summary>
+                <div class="recipe-info">
+                    <h4>Ingredients</h4>
+                    <ul>
+                        <li>500g mutton</li>
+                        <li>2 onions and 2 tomatoes</li>
+                        <li>Yogurt</li>
+                        <li>Ginger-garlic paste</li>
+                        <li>Garam masala</li>
+                        <li>Whole spices</li>
+                    </ul>
+                    <h4>Preparation</h4>
+                    <ol>
+                        <li>Saute onions and ginger-garlic.</li>
+                        <li>Add mutton, yogurt and spices.</li>
+                        <li>Add tomatoes and water.</li>
+                        <li>Cook until mutton is completely tender.</li>
+                    </ol>
+                </div>
+            </details>
+        </div>
+
+    </div>
+</section>
+
+<!-- CLOSING QUOTE -->
+
+<section class="quote">
+    <h2>A Recipe Has No Soul...</h2>
+    <p>
+        You, as the cook, must bring soul to the recipe.
+        <br>
+        Good food is all about love, creativity and sharing.
+    </p>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <h2>The Pantry Pick.</h2>
+    <p>Bringing delicious moments to your kitchen.</p>
+    <p>&copy; 2026 The Pantry Pick. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
